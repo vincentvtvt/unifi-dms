@@ -1,10 +1,44 @@
 {
   "headers": [
-    { "source": "/dms-pitch-n2m6mbss(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" } ] }
+    {
+      "source": "/dms-pitch-n2m6mbss(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/botku-gift-dv7iogfm(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
   ],
   "rewrites": [
-    { "source": "/dms-pitch-n2m6mbss", "destination": "/dms-pitch-n2m6mbss/index.html" },
-    { "source": "/dms-pitch-n2m6mbss/", "destination": "/dms-pitch-n2m6mbss/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/dms-pitch-n2m6mbss",
+      "destination": "/dms-pitch-n2m6mbss/index.html"
+    },
+    {
+      "source": "/dms-pitch-n2m6mbss/",
+      "destination": "/dms-pitch-n2m6mbss/index.html"
+    },
+    {
+      "source": "/botku-gift-dv7iogfm",
+      "destination": "/botku-gift-dv7iogfm/index.html"
+    },
+    {
+      "source": "/botku-gift-dv7iogfm/",
+      "destination": "/botku-gift-dv7iogfm/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -380,7 +380,7 @@ tr.tot td{border-top-color:#1400DD}
 .rules-card .rules b{font-size:1.125rem}
 .rules-card .rules span{font-size:1rem}
 /* Slide 4 */
-.slide[data-s="3"] .card h3{font-size:1.375rem}
+.slide[data-s="4"] .card h3{font-size:1.375rem}
 .brk{display:grid;grid-template-columns:1fr;gap:8px}
 .bk{border-radius:14px;padding:10px 14px;color:#FFFFFF}
 .bk.ad{background:#EC692C}.bk.svc{background:#1400DD}
@@ -391,11 +391,11 @@ tr.tot td{border-top-color:#1400DD}
 .bk-row span{font-size:1rem;opacity:.9}
 .split{height:30px;border-radius:10px;margin:12px 0 6px}
 .split i{display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800;font-size:1rem;font-style:normal}
-.slide[data-s="3"] table td{font-size:1.25rem;padding:7px 0}
-.slide[data-s="3"] .est b{font-size:2rem}
-.slide[data-s="3"] .est .small{font-size:1.0625rem}
-.slide[data-s="3"] .pills button{font-size:1.0625rem}
-.slide[data-s="3"] p.small{font-size:1rem}
+.slide[data-s="4"] table td{font-size:1.25rem;padding:7px 0}
+.slide[data-s="4"] .est b{font-size:2rem}
+.slide[data-s="4"] .est .small{font-size:1.0625rem}
+.slide[data-s="4"] .pills button{font-size:1.0625rem}
+.slide[data-s="4"] p.small{font-size:1rem}
 .bills{height:96px}
 .bills i{background:#B9B3F7!important;height:48%}
 .bills i.first{background:#EC692C!important;height:96%}
@@ -481,10 +481,10 @@ tr.tot td{border-top-color:#1400DD}
 .pi[aria-pressed="true"]{border-color:#1400DD;background:#EEEBFF}
 .tl-row div::before{background:#EC692C!important}
 /* money and counts: larger, heavier, tabular */
-.slide[data-s="3"] table td{font-size:1.25rem}
-.slide[data-s="3"] table td:last-child,.sum td:last-child{font-size:1.375rem;font-weight:800;font-variant-numeric:tabular-nums}
-.slide[data-s="3"] table tr.tot td,.sum tr.tot td{font-size:1.5rem;padding-top:6px}
-.slide[data-s="3"] table td,.sum td{padding-top:4px!important;padding-bottom:4px!important;line-height:1.25}
+.slide[data-s="4"] table td{font-size:1.25rem}
+.slide[data-s="4"] table td:last-child,.sum td:last-child{font-size:1.375rem;font-weight:800;font-variant-numeric:tabular-nums}
+.slide[data-s="4"] table tr.tot td,.sum tr.tot td{font-size:1.5rem;padding-top:6px}
+.slide[data-s="4"] table td,.sum td{padding-top:4px!important;padding-bottom:4px!important;line-height:1.25}
 .brk{gap:6px}.bk{padding:8px 14px}
 .split{margin:8px 0 4px}
 .bk-row b{font-size:1.625rem}
@@ -500,7 +500,7 @@ tr.tot td{border-top-color:#1400DD}
 .of-then em,.of-free span{font-size:1rem}
 .of-then b{font-size:2.125rem}
 .stat span{font-size:1.25rem}
-.est .small,.slide[data-s="3"] p.small{font-size:1.0625rem}
+.est .small,.slide[data-s="4"] p.small{font-size:1.0625rem}
 
 .sum td.gift-v{font-size:1.125rem!important;font-weight:800}
 .v-d{font-size:.9375rem}
@@ -560,6 +560,18 @@ tr.tot td{border-top-color:#1400DD}
 .c-steps{font-size:1.3125rem;gap:12px;padding-top:4px}
 .c-foot{padding-right:7.5rem}
 @media (max-width:53.75em){ .c-foot{padding-right:0} }
+
+/* ===== Sample report slide ===== */
+.srep .pi small{color:#EC692C}
+.srep .v-img img{cursor:zoom-in}
+/* ===== "When you get it" timeline (slide 6, on the orange card) ===== */
+.deal .when-t{font-family:var(--display);font-stretch:120%;font-weight:900;text-transform:uppercase;font-size:1.125rem;margin:10px 0 4px;color:#fff}
+.deal .when{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.deal .when li{display:grid;grid-template-columns:2rem 1fr;gap:12px;align-items:start}
+.deal .when i{width:2rem;height:2rem;border-radius:50%;background:#fff;color:#CA401F;font-style:normal;font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.deal .when li.last i{background:#1400DD;color:#fff}
+.deal .when b{display:block;font-size:1rem;color:#FFE1CC;font-weight:700;line-height:1.25}
+.deal .when span{display:block;font-size:1.125rem;line-height:1.3;color:#fff}
 </style>
 </head>
 <body>
@@ -636,9 +648,18 @@ tr.tot td{border-top-color:#1400DD}
     </div>
   </section>
 
-  <!-- 4 · Plans & cost -->
-  <section class="slide" data-s="3" aria-label="Plans and cost">
-    <div class="head rv"><div><span class="eyebrow" data-i="s4_e"></span><h2 class="h" data-i="s4_h"></h2></div><span class="snum">04</span></div>
+  <!-- 4 · Sample report -->
+  <section class="slide" data-s="3" aria-label="Sample report">
+    <div class="head rv"><div><span class="eyebrow" data-i="rep_e"></span><h2 class="h" data-i="rep_h"></h2></div><span class="snum">04</span></div>
+    <div class="grid s3 srep">
+      <div class="card viewer rv"><div class="v-img"><img id="r-img" alt=""></div><div class="v-body"><h3 class="v-h" id="r-h"></h3><p class="v-d" id="r-d"></p></div></div>
+      <div class="card picker rv"><p class="small" data-i="rep_hint"></p><div class="plist" id="rlist"></div><p class="small" data-i="rep_note"></p></div>
+    </div>
+  </section>
+
+  <!-- 5 · Plans & cost -->
+  <section class="slide" data-s="4" aria-label="Plans and cost">
+    <div class="head rv"><div><span class="eyebrow" data-i="s4_e"></span><h2 class="h" data-i="s4_h"></h2></div><span class="snum">05</span></div>
     <div class="grid s4">
       <div class="plans rv" id="plans"></div>
       <div class="card rv"><h3 id="give-t"></h3><div class="brk" id="brk"></div><div class="split" id="split"></div><table class="num"><tbody id="give"></tbody></table></div>
@@ -648,8 +669,8 @@ tr.tot td{border-top-color:#1400DD}
   </section>
 
   <!-- 5 · Your package -->
-  <section class="slide" data-s="4" aria-label="Your package">
-    <div class="head rv"><div><span class="eyebrow" data-i="s5_e"></span><h2 class="h" data-i="s5_h"></h2></div><span class="snum">05</span></div>
+  <section class="slide" data-s="5" aria-label="Your package">
+    <div class="head rv"><div><span class="eyebrow" data-i="s5_e"></span><h2 class="h" data-i="s5_h"></h2></div><span class="snum">06</span></div>
     <div class="grid s5">
       <div class="plans plans5 rv" id="plans5" role="group"></div>
       <div class="card deal rv" id="deal"></div>
@@ -726,12 +747,18 @@ var STORIES=[
  {id:"unisikamat",img:"uni-sikamat.jpg",cat:"health",plan:"Premium",who:"Muhammad Haziq · U.n.i Klinik Sikamat, Seremban",
   h:{en:"Leads and sales up 50%",bm:"Leads dan jualan naik sehingga 50%",zh:"询问和销售增加 50%"},
   d:{en:"Reach and views rose up to 190% in a 2-month campaign.",bm:"Reach dan tontonan naik sehingga 190% dalam 2 bulan tempoh kempen.",zh:"两个月的广告期内，触及和观看次数增加多达 190%。"},m:["36,669","8,740","432"]},
+ {id:"htsabah",img:"ht-sabah-property.jpg",cat:"property",plan:"Standard",who:"Herma binti Taming · HT Sabah Property",
+  h:{en:"About 50 leads from DMS ads",bm:"Lebih kurang 50 leads masuk melalui iklan DMS",zh:"DMS 广告带来约 50 个询问"},
+  d:{en:"Her subsale house sales are growing too, and she is very happy with Unifi's service.",bm:"Jualan rumah subsale juga makin meningkat, dan beliau puas hati dengan perkhidmatan Unifi.",zh:"她的二手房销售也在增加，对 Unifi 的服务非常满意。"},m:["45,273","16,868","1,388"]},
+ {id:"rozana",img:"rozana-richwell.jpg",cat:"property",plan:"Starter",who:"Pn. Rozana · Rozana Richwell Property",
+  h:{en:"RM3 million in sales closed by January 2025",bm:"Close jualan RM3 juta setakat Januari 2025",zh:"截至 2025 年 1 月成交 RM300 万"},
+  d:{en:"In the first month alone, her sales reached RM2 million.",bm:"Bulan pertama sahaja, jualan beliau sudah mencecah RM2 juta.",zh:"仅第一个月，她的销售额就达到 RM200 万。"},m:["40,439","13,725","935"]},
  {id:"angah",img:"angah-katering.jpg",cat:"food",plan:"Starter",who:"Angah Katering · Kuantan",
   h:{en:"New customers for her catering",bm:"Pelanggan baru untuk katering",zh:"到会生意迎来新顾客"},
   d:{en:"So many customers came from the ads that she wants to run them again for Ramadan.",bm:"Ramai pelanggan datang dari iklan, jadi beliau mahu buat lagi untuk bulan puasa.",zh:"很多顾客都是看到广告找来的，她打算在斋戒月再投放一次。"},m:["8,273","3,429","284"]}
 ];
 var T={
-en:{ cats:[["all","All"],["food","Food & drinks"],["retail","Online shops"],["services","Services"],["health","Healthcare"]], pick_hint:"Tap a story to show it on the left.",tabs:["Why DMS","How it works","Results","Price","Your package"],
+en:{ rep_e:"Report",rep_h:"See where every ringgit goes.",rep_hint:"A real DMS performance report. Tap a page to view it.",rep_note:"An example of the report your campaign manager sends you.",rep:[["Cover", "Campaign objective, budget and duration."], ["Performance summary", "Reach, impressions, clicks and engagement, explained simply."], ["Ads that ran", "The actual ads published for the business."], ["By age and gender", "Which ages and genders respond the most."], ["By state", "Which states click and respond the most."], ["By platform", "Facebook compared with Instagram."]],d_tag2:"Your package",when_t:"When you get it",when:[["Today", "Register: reply YES and send your SSM or the owner's IC"], ["In 2–3 working days · by {c}", "Your Unifi campaign manager contacts you on WhatsApp"], ["After the call", "Send your logo, product photos and offer"], ["About 5 working days later", "Draft poster and ad copy ready for you to check (1 free revision)"], ["Around {l}", "Ads go live and customers start contacting you"]], cats:[["all","All"],["food","Food & drinks"],["retail","Online shops"],["services","Services"],["health","Healthcare"],["property","Property"]], pick_hint:"Tap a story to show it on the left.",tabs:["Why DMS","How it works","Results","Report","Price","Your package"],
  s1_e:"Unifi Business · Digital Marketing Solution",s1_h:"Run your ads now. Pay monthly for 12 months.",s1_p:"You get the full ad budget from day one, and pay a small amount every month. Our team handles the ads for you.",
  st1:"The year DMS started",st2:"businesses already joined DMS",st3:"businesses served by Unifi Business",
  s1_what:"What you get",facts:["No deposit and no setup fee","Your own campaign manager, copywriter and designer","A report every month showing how your ads did","Open to everyone, Unifi customer or not"],best:"Great for shops, restaurants, clinics, property agents and service businesses.",
@@ -756,7 +783,7 @@ en:{ cats:[["all","All"],["food","Food & drinks"],["retail","Online shops"],["se
  v48:"48 hours",v48long:"Valid for 48 hours after today’s presentation",k_ad:"Ad credit",k_svc:"Service fee · your 3-person team",k_yr:"per year",k_mo:"per month",k_sst:"SST (8%)",k_bill:"Monthly bill (with SST)",k_first:"First bill (covers 2 months)",k_tot:"Total for 12 months (with SST)",bc1:"Bill 1 · {a} (2 months)",bc2:"Bills 2–11 · {b} each",g_name:"BotKu AI chatbot for your WhatsApp",g_norm:"Usual price RM{l}/month",g_free:"FREE",g_mo1:"first month",g_mo2:"first 2 months",g_then:"then",g_save:"Save RM{x} every month",c_until:"offer valid until",c_ph:"e.g. Siti",c_title:"Let’s get started",c_nl:"Customer name",c_pl:"Customer WhatsApp",c_yes:"Yes, I agree",c_par:"Need to check with partner",c_steps:["Reply YES and send a photo of your SSM (or owner’s IC)", "We call you before {c} to collect your photos and details", "Your ads go live around {l}"],c_send_yes:"Send summary to customer on WhatsApp",c_when:"When can we call back, with your partner?",c_send_par:"Send partner summary on WhatsApp",c_cal:"Add callback to Google Calendar",c_need:"Type the customer’s WhatsApp number first.",c_tonight:"Tonight",c_tmr:"Tomorrow",c_after:"Day after",c_anon:"there",c_cust:"customer",msg_hi:"Hi, thank you for your time just now. Here is your DMS package:",msg_yes:"To get started, reply YES and send a photo of your SSM (or the owner’s IC). We will take care of the rest.",msg_par:"Here is a summary you can share with your partner. I will call you back {slot}. If you have any questions before that, just reply here.",cal_t:"Callback with partner – DMS {p}",gshort:"RM0 for {n} month{s}, then RM{a}/mo",gsum:"RM0 for {n} month{s} (usual price RM{l}), then RM{a}/month",pl:"s",ends:"Offer ends in",dd:"days",hh:"hours",mm:"min",ended:"This offer has ended.",by:"BotKu is provided by your consultant (BotKu.ai). It is not provided by TM and is not part of the TM contract.",
  confirm:"I’ll take {p}",copy:"Copy summary",copied:"Copied! Send it to your consultant and we’ll do the rest.",copy2:"Copy the summary below and send it to your consultant.",
  mk:"Copy 48-hour link for customer",mkd:"Link copied. Offer ends:",close:"Close",head:"My DMS package"},
-bm:{ cats:[["all","Semua"],["food","Makanan & minuman"],["retail","Kedai online"],["services","Servis"],["health","Kesihatan"]], pick_hint:"Tekan satu kisah untuk paparkan di sebelah kiri.",tabs:["Kenapa DMS","Cara ia berfungsi","Hasil","Harga","Pakej anda"],
+bm:{ rep_e:"Laporan",rep_h:"Nampak setiap ringgit ke mana.",rep_hint:"Contoh laporan prestasi DMS sebenar. Tekan satu muka untuk lihat.",rep_note:"Contoh laporan yang pengurus kempen hantar kepada anda.",rep:[["Muka depan", "Objektif kempen, bajet dan tempoh kempen."], ["Ringkasan prestasi", "Reach, impressions, klik dan engagement, dengan penerangan ringkas."], ["Iklan yang berjalan", "Iklan sebenar yang disiarkan untuk bisnes."], ["Ikut umur dan jantina", "Umur dan jantina yang paling banyak memberi respons."], ["Ikut negeri", "Negeri yang paling banyak klik dan respons."], ["Ikut platform", "Perbandingan Facebook dan Instagram."]],d_tag2:"Pakej anda",when_t:"Bila anda dapat",when:[["Hari ini", "Daftar: balas YA dan hantar SSM atau IC pemilik"], ["Dalam 2–3 hari bekerja · sebelum {c}", "Pengurus kempen Unifi hubungi anda di WhatsApp"], ["Selepas panggilan", "Hantar logo, gambar produk dan tawaran anda"], ["Lebih kurang 5 hari bekerja kemudian", "Draf poster dan ayat iklan siap untuk anda semak (1 pindaan percuma)"], ["Sekitar {l}", "Iklan keluar dan pelanggan mula hubungi anda"]], cats:[["all","Semua"],["food","Makanan & minuman"],["retail","Kedai online"],["services","Servis"],["health","Kesihatan"],["property","Hartanah"]], pick_hint:"Tekan satu kisah untuk paparkan di sebelah kiri.",tabs:["Kenapa DMS","Cara ia berfungsi","Hasil","Laporan","Harga","Pakej anda"],
  s1_e:"Unifi Business · Digital Marketing Solution",s1_h:"Iklan sekarang. Bayar bulanan selama 12 bulan.",s1_p:"Bajet iklan penuh dah tersedia dari hari pertama, anda cuma bayar sikit setiap bulan. Pasukan kami uruskan iklan untuk anda.",
  st1:"Tahun DMS bermula",st2:"perniagaan dah sertai DMS",st3:"perniagaan menggunakan Unifi Business",
  s1_what:"Apa yang anda dapat",facts:["Tiada deposit, tiada yuran pasang","Pengurus kempen, penulis iklan dan pereka khas untuk anda","Laporan prestasi iklan setiap bulan","Terbuka kepada semua, pelanggan Unifi atau tidak"],best:"Sesuai untuk kedai, restoran, klinik, ejen hartanah dan perniagaan servis.",
@@ -781,7 +808,7 @@ bm:{ cats:[["all","Semua"],["food","Makanan & minuman"],["retail","Kedai online"
  v48:"48 jam",v48long:"Sah selama 48 jam selepas pembentangan hari ini",k_ad:"Kredit iklan",k_svc:"Yuran servis · pasukan 3 orang",k_yr:"setahun",k_mo:"sebulan",k_sst:"SST (8%)",k_bill:"Bil bulanan (dengan SST)",k_first:"Bil pertama (untuk 2 bulan)",k_tot:"Jumlah 12 bulan (dengan SST)",bc1:"Bil 1 · {a} (2 bulan)",bc2:"Bil 2–11 · {b} sebulan",g_name:"BotKu, AI chatbot untuk WhatsApp anda",g_norm:"Harga biasa RM{l}/bulan",g_free:"PERCUMA",g_mo1:"bulan pertama",g_mo2:"2 bulan pertama",g_then:"kemudian",g_save:"Jimat RM{x} setiap bulan",c_until:"sah sehingga",c_ph:"cth: Kak Siti",c_title:"Jom mula",c_nl:"Nama pelanggan",c_pl:"WhatsApp pelanggan",c_yes:"Ya, saya setuju",c_par:"Nak bincang dengan partner dulu",c_steps:["Balas YA dan hantar gambar SSM (atau IC pemilik)", "Kami telefon sebelum {c} untuk ambil gambar dan maklumat", "Iklan anda keluar sekitar {l}"],c_send_yes:"Hantar ringkasan ke WhatsApp pelanggan",c_when:"Bila kami boleh call semula bersama partner?",c_send_par:"Hantar ringkasan untuk partner",c_cal:"Tambah ke Google Calendar",c_need:"Masukkan nombor WhatsApp pelanggan dahulu.",c_tonight:"Malam ini",c_tmr:"Esok",c_after:"Lusa",c_anon:"Tuan/Puan",c_cust:"pelanggan",msg_hi:"Hi, terima kasih atas masa anda tadi. Ini ringkasan pakej DMS anda:",msg_yes:"Untuk mula, balas YA dan hantar gambar SSM (atau IC pemilik). Selebihnya kami uruskan.",msg_par:"Ini ringkasan untuk dikongsi dengan partner anda. Saya akan call semula {slot}. Kalau ada soalan sebelum itu, balas sahaja mesej ini.",cal_t:"Call semula bersama partner – DMS {p}",gshort:"RM0 selama {n} bulan, kemudian RM{a}/bln",gsum:"RM0 selama {n} bulan (harga biasa RM{l}), kemudian RM{a}/bulan",pl:"",ends:"Tawaran tamat dalam",dd:"hari",hh:"jam",mm:"min",ended:"Tawaran ini dah tamat.",by:"BotKu disediakan oleh perunding anda (BotKu.ai), bukan oleh TM, dan bukan sebahagian kontrak TM.",
  confirm:"Saya ambil {p}",copy:"Salin ringkasan",copied:"Dah disalin! Hantar kepada perunding anda, kami uruskan selebihnya.",copy2:"Salin ringkasan di bawah dan hantar kepada perunding anda.",
  mk:"Salin link 48 jam untuk pelanggan",mkd:"Link disalin. Tawaran tamat:",close:"Tutup",head:"Pakej DMS saya"},
-zh:{ cats:[["all","全部"],["food","餐饮食品"],["retail","网店"],["services","服务业"],["health","医疗保健"]], pick_hint:"点击案例，左边会显示详情。",tabs:["为什么选 DMS","运作方式","成效","配套价格","你的配套"],
+zh:{ rep_e:"报告",rep_h:"每一分钱用在哪里，一清二楚。",rep_hint:"真实的 DMS 成效报告样本，点击一页查看。",rep_note:"广告经理发给您的报告样本。",rep:[["封面", "广告目标、预算和期限。"], ["成效摘要", "触及、曝光、点击和互动，附简单说明。"], ["投放的广告", "为商家实际投放的广告。"], ["按年龄和性别", "哪个年龄和性别的反应最多。"], ["按州属", "哪些州的点击和反应最多。"], ["按平台", "Facebook 与 Instagram 的比较。"]],d_tag2:"您的配套",when_t:"什么时候开始",when:[["今天", "注册：回复 YES，并发送 SSM 或业主 IC"], ["2–3 个工作日内 · {c} 前", "Unifi 广告经理通过 WhatsApp 联系您"], ["通话之后", "提供标志、产品照片和优惠"], ["约 5 个工作日后", "海报和广告文案初稿完成，供您检查（免费修改 1 次）"], ["约 {l}", "广告上线，顾客开始联系您"]], cats:[["all","全部"],["food","餐饮食品"],["retail","网店"],["services","服务业"],["health","医疗保健"],["property","房地产"]], pick_hint:"点击案例，左边会显示详情。",tabs:["为什么选 DMS","运作方式","成效","报告","配套价格","你的配套"],
  s1_e:"Unifi Business · Digital Marketing Solution",s1_h:"现在打广告，分 12 个月付款。",s1_p:"第一天就能用上整笔广告预算，每个月只需付一小笔。广告由我们的团队全程负责。",
  st1:"DMS 开始的年份",st2:"家商家已加入 DMS",st3:"家商家使用 Unifi Business",
  s1_what:"你会得到",facts:["无需订金，无开通费","专属广告经理、文案和设计师","每月提供广告成效报告","所有商家都可申请，不必是 Unifi 用户"],best:"适合店铺、餐馆、诊所、房地产经纪和服务业。",
@@ -827,7 +854,7 @@ function ended(){var d=deadline(); return d? new Date()>=d : false;}
 
 function giftText(t,p){ return t.gsum.replace("{n}",p.bon).replace("{s}",p.bon>1?t.pl:"").replace("{a}",p.after).replace("{l}",BOTKU_LIST); }
 function summaryText(){var t=T[state.lang],p=PLANS[state.plan],L=[t.head, t.sum_t.replace("{p}",p.id).replace("{m}",p.p), t.s[0]+": "+rm(p.cr), t.s[1]+": "+rm(p.tot/12), t.s[2]+": "+rm(p.tot/6), t.s[3]+": "+rm(p.tot)];
-  if(p.bon && !ended()){ L.push(t.s[4]+": BotKu, "+giftText(t,p)+" ("+(deadline()? fmtDT(deadline()) : t.v48)+")"); }
+  L.push(t.s[5]+": "+fmtD(addWD(9)));
   return L.join("\n");}
 
 function render(){
@@ -836,7 +863,7 @@ function render(){
   document.querySelectorAll("[data-i]").forEach(function(n){var k=n.getAttribute("data-i"); if(t[k]!=null) n.textContent=t[k];});
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===state.lang));});
   fill("tabs",t.tabs,function(x,i){var b=el("button"); b.type="button"; b.setAttribute("role","tab"); b.setAttribute("aria-current",String(i===state.s)); b.appendChild(el("span","0"+(i+1))); b.appendChild(document.createTextNode(x)); b.addEventListener("click",function(){go(i);}); return b;});
-  $("progress").style.width=((state.s+1)/5*100)+"%"; $("prev").disabled=state.s===0; $("next").disabled=state.s===4;
+  $("progress").style.width=((state.s+1)/6*100)+"%"; $("prev").disabled=state.s===0; $("next").disabled=state.s===5;
   // 1
   fill("facts",t.facts,function(x){return el("li",x);}); var icons=document.querySelectorAll(".brand-plats svg"); fill("plats",t.plats,function(x,i){var sp=el("span"); if(icons[i]){ var cl=icons[i].cloneNode(true); cl.innerHTML=cl.innerHTML.replace(/igg/g,"igg-chip"); sp.appendChild(cl); } sp.appendChild(document.createTextNode(x)); return sp;});
   // 2
@@ -845,11 +872,12 @@ function render(){
   if($("tl")) fill("tl",t.tl,function(x){var d=el("div"); d.appendChild(el("b",x[0])); d.appendChild(el("span",x[1].replace("{c}",fmtD(addWD(3))).replace("{l}",fmtD(addWD(9))))); return d;});
   // 3
   renderStories(t);
+  renderReport(t);
   // 4
   ["plans","plans5"].forEach(function(id){ fill(id,PLANS,function(q,i){var b=el("button",null,"pc"); b.type="button"; b.setAttribute("aria-pressed",String(i===state.plan));
     b.appendChild(el("span",q.lab?t[q.lab]:"","lab "+(q.lab||"none")));
     var inn=el("div",null,"in"); inn.appendChild(el("span",q.id,"nm")); var pr=el("span","RM"+q.p,"pr num"); pr.appendChild(el("small",t.mo)); inn.appendChild(pr); b.appendChild(inn);
-    b.appendChild(el("span",q.bon===2?t.bon2:(q.bon===1?t.bon1:t.bon0),q.bon?"bon":"bon no"));
+    b.appendChild(el("span",t.k_ad+" "+rm(q.cr)+" "+t.k_yr,"bon no"));
     b.addEventListener("click",function(){state.plan=i; render();}); return b;}); });
   $("give-t").textContent=t.give_t.replace("{p}",p.id);
   /* 70% ad credit vs 30% service fee, each yearly and monthly (SST shown separately) */
@@ -869,8 +897,18 @@ function render(){
   fill("rules",t.rules,function(r){var d=el("div"); d.appendChild(el("b",r[0])); d.appendChild(el("span",r[1])); return d;});
   deal(t,p);
   closePanel(t,p);
-  $("mk").hidden = location.hash!=="#consultant";
+  $("mk").hidden = true;
 }
+var STATE_REP=1;
+function renderReport(t){
+  fill("rlist",t.rep,function(x,i){var b=el("button",null,"pi"); b.type="button"; b.setAttribute("aria-pressed",String(i+1===STATE_REP));
+    var im=el("img"); im.src="/dms-pitch-n2m6mbss/report/report-"+(i+1)+".jpg"; im.alt=""; im.loading="lazy"; b.appendChild(im);
+    var d=el("div"); d.appendChild(el("small",String(i+1).padStart(2,"0"))); d.appendChild(el("b",x[0])); d.appendChild(el("span",x[1])); b.appendChild(d);
+    b.addEventListener("click",function(){STATE_REP=i+1; renderReport(T[state.lang]);}); return b;});
+  var cur=t.rep[STATE_REP-1], img=$("r-img"); img.src="/dms-pitch-n2m6mbss/report/report-"+STATE_REP+".jpg"; img.alt=cur[0];
+  $("r-h").textContent=cur[0]; $("r-d").textContent=cur[1];
+}
+$("r-img").addEventListener("click",function(){ openLb(this.src,this.alt); });
 function bar(label,frac,val,cls,narrow){var r=el("div",null,"br"+(cls?" "+cls:"")); if(narrow) r.style.gridTemplateColumns="90px 1fr 70px"; r.appendChild(el("span",label)); var tr=el("div",null,"tr"), fl=el("div",null,"fl"); fl.dataset.w=(frac*100)+"%"; tr.appendChild(fl); r.appendChild(tr); r.appendChild(el("b",val)); return r;}
 var STATE_STORY={cat:"all",id:"mog"};
 function renderStories(t){
@@ -891,36 +929,21 @@ function renderStories(t){
   var met=$("v-met"); met.textContent=""; if(cur.m){ cur.m.forEach(function(v,i){var d=el("div"); d.appendChild(el("b",v)); d.appendChild(el("span",t.kb[i])); met.appendChild(d);}); }
 }
 function growBars(){ if(state.s!==2) return; document.querySelectorAll('.slide[data-s="2"] .fl').forEach(function(f){ f.style.width="0"; requestAnimationFrame(function(){requestAnimationFrame(function(){ f.style.width=f.dataset.w; });}); }); }
-function deal(t,p){var box=$("deal"); box.textContent=""; box.appendChild(el("span",t.d_tag,"tag"));
-  if(ended()){ box.appendChild(el("h3",t.ended)); return; }
+function deal(t,p){var box=$("deal"); box.textContent=""; box.appendChild(el("span",t.d_tag2,"tag"));
   box.appendChild(el("h3",t.sum_t.replace("{p}",p.id).replace("{m}",p.p)));
   var bill=p.tot/12, tb=el("table",null,"num recap"), body=el("tbody");
   [[t.s[0],rm(p.cr)],[t.s[1],rm(bill)],[t.s[2],rm(bill*2)],[t.s[3],rm(p.tot)]].forEach(function(r,i){var tr=el("tr",null,i===3?"tot":""); tr.appendChild(el("td",r[0])); tr.appendChild(el("td",r[1])); body.appendChild(tr);});
   tb.appendChild(body); box.appendChild(tb);
-  var top=el("div",null,"deal-top"), lead=el("div",null,"deal-lead");
-  if(p.bon){ lead.appendChild(el("p",t.d_h,"deal-hook")); }
-  else { lead.appendChild(el("p",t.d_none,"lock-note")); var u=el("button",t.d_up,"up-btn"); u.type="button"; u.addEventListener("click",function(){state.plan=2; render();}); lead.appendChild(u); }
-  top.appendChild(lead);
-  var dl=deadline(), c=el("div",null,"count num");
-  if(dl){ var ms=dl-new Date();
-    [[Math.floor(ms/864e5),t.dd],[Math.floor(ms%864e5/36e5),t.hh],[Math.floor(ms%36e5/6e4),t.mm]].forEach(function(x){var d=el("div"); d.appendChild(el("b",String(x[0]))); d.appendChild(el("span",x[1])); c.appendChild(d);});
-    lead.appendChild(el("p",t.ends+" · "+fmtDT(dl),"fine")); }
-  else { var d=el("div"); d.appendChild(el("b","48")); d.appendChild(el("span",t.hh)); c.appendChild(d); c.classList.add("one"); }
-  top.appendChild(c); box.appendChild(top);
-  var o=el("div",null,"offer"+(p.bon?"":" locked"));
-  var hd=el("div",null,"of-hd"); hd.appendChild(el("b",t.g_name)); hd.appendChild(el("span",t.g_norm.replace("{l}",BOTKU_LIST),"of-usual")); o.appendChild(hd);
-  var pp=p.bon?p:PLANS[2], row=el("div",null,"of-row");
-  var a=el("div",null,"of-free"); a.appendChild(el("s","RM"+BOTKU_LIST,"num")); a.appendChild(el("b","RM0","num")); a.appendChild(el("span",pp.bon>1?t.g_mo2:t.g_mo1)); row.appendChild(a);
-  row.appendChild(el("i","→","of-arr"));
-  var c2=el("div",null,"of-then"); c2.appendChild(el("span",t.g_then)); var pr=el("b","RM"+pp.after,"num"); pr.appendChild(el("small",t.mo)); c2.appendChild(pr); c2.appendChild(el("em",t.g_save.replace("{x}",BOTKU_LIST-pp.after))); row.appendChild(c2);
-  o.appendChild(row); box.appendChild(o);
-
-  box.appendChild(el("p",t.by,"fine"));
+  box.appendChild(el("p",t.when_t,"when-t"));
+  var ol=el("ol",null,"when");
+  t.when.forEach(function(x,i){var li=el("li",null,i===t.when.length-1?"last":""); li.appendChild(el("i",String(i+1)));
+    var d=el("div"); d.appendChild(el("b",x[0].replace("{c}",fmtD(addWD(3))).replace("{l}",fmtD(addWD(9))))); d.appendChild(el("span",x[1])); li.appendChild(d); ol.appendChild(li);});
+  box.appendChild(ol);
 }
 function countStats(){ if(state.s!==0||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".stat b[data-count]").forEach(function(b){ var to=+b.dataset.count, post=b.dataset.post||"", t0=null; if(to===2023) return;
     (function f(ts){ if(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1300), v=Math.round(to*(1-Math.pow(1-k,3))); b.textContent=v.toLocaleString("en-MY")+post; if(k<1) requestAnimationFrame(f);} else requestAnimationFrame(f); })(); }); }
-function go(i){ i=Math.max(0,Math.min(4,i)); var prev=state.s; state.s=i;
+function go(i){ i=Math.max(0,Math.min(5,i)); var prev=state.s; state.s=i;
   document.querySelectorAll(".slide").forEach(function(sl){ var n=+sl.dataset.s; sl.classList.toggle("on",n===i); sl.classList.toggle("back",n<i); });
   render(); growBars(); if(prev!==i) countStats(); if(isMob()) window.scrollTo(0,0); }
 /* Fill the whole window: scale so the 1600x900 design fits, then stretch the canvas to the window's shape (no empty bars, no cropping). */
@@ -935,7 +958,7 @@ function fit(){ var vp=$("viewport"), st=$("stage"); if(isMob()){ st.style.trans
   function scroller(el,dy){ while(el&&el!==document.body){ var cs=getComputedStyle(el);
       if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1){ if(dy>0? el.scrollTop+el.clientHeight<el.scrollHeight-1 : el.scrollTop>0) return el; }
       el=el.parentElement; } return null; }
-  function step(d){ if((d>0&&state.s<4)||(d<0&&state.s>0)) go(state.s+d); }
+  function step(d){ if((d>0&&state.s<5)||(d<0&&state.s>0)) go(state.s+d); }
   addEventListener("wheel",function(e){ if(isMob()||!$("lb").hidden) return;
     var dy=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX; if(!dy||scroller(e.target,dy)) return;
     e.preventDefault(); var now=Date.now(), gap=now-lastEvt, ad=Math.abs(dy), dir=dy>0?1:-1; lastEvt=now;
@@ -955,7 +978,7 @@ function openLb(src,alt){ $("lb-img").src=src; $("lb-img").alt=alt; $("lb").hidd
 $("lb-x").addEventListener("click",function(){$("lb").hidden=true;}); $("lb").addEventListener("click",function(e){ if(e.target.id==="lb") $("lb").hidden=true; });
 $("prev").addEventListener("click",function(){go(state.s-1);}); $("next").addEventListener("click",function(){go(state.s+1);});
 document.addEventListener("keydown",function(e){ if(!$("lb").hidden){ if(e.key==="Escape") $("lb").hidden=true; return; } if(/INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){ e.preventDefault(); go(state.s+1);} else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); go(state.s-1);} else if(/^[1-5]$/.test(e.key)) go(+e.key-1); });
+  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){ e.preventDefault(); go(state.s+1);} else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); go(state.s-1);} else if(/^[1-6]$/.test(e.key)) go(+e.key-1); });
 document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click",function(){ state.lang=b.dataset.lang; try{localStorage.setItem("dms-deck-lang",state.lang);}catch(e){} render(); }); });
 $("fs").addEventListener("click",function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); }catch(e){} });
 function copyText(text,ok,fail){ var fb=function(){ var ta=$("fallback"); ta.hidden=false; ta.value=text; ta.focus(); ta.select(); $("toast").textContent=fail; };
@@ -1002,7 +1025,7 @@ $("c-send-par").addEventListener("click",function(){sendWA("par");});
 $("c-cal").addEventListener("click",calLink);
 /* typing in the panel must not trigger slide shortcuts */
 
-addEventListener("resize",fit); addEventListener("hashchange",render); setInterval(function(){ if(state.s===4) render(); },30000);
+addEventListener("resize",fit); addEventListener("hashchange",render); 
 render(); fit(); go(0);
 </script>
 </body>

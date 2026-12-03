@@ -36,16 +36,17 @@ html[lang="zh-Hans"] h1{letter-spacing:0;line-height:1.12}
 .ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
 .ticks li{display:grid;grid-template-columns:1.75rem 1fr;gap:.7rem;font-size:1.1875rem;line-height:1.4}
 .ticks li::before{content:"✓";width:1.75rem;height:1.75rem;border-radius:50%;background:var(--peach2);color:var(--or);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9375rem}
-.offers{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:auto}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:auto}
 .of{border-radius:1.25rem;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;min-width:0;border:1px solid transparent}
+.of.prem{background:var(--ink);color:#fff}
 .of.prime{background:linear-gradient(110deg,var(--or-d),var(--or));color:#fff}
 .of.pro{background:var(--blue);color:#fff}
-.of .pl{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.of .pl b{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:1.5rem}
+.of .pl{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem}
+.of .pl b{font-family:var(--display);font-stretch:115%;font-weight:900;text-transform:uppercase;font-size:1.3125rem}
 .of .pl span{font-size:.9375rem;opacity:.9}
 .of .free{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
 .of .free s{font-size:1.0625rem;opacity:.8}
-.of .free strong{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:2.5rem;line-height:1}
+.of .free strong{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:2.125rem;line-height:1}
 .of .free em{font-style:normal;font-size:1.0625rem;font-weight:700}
 .of .then{font-size:1rem;line-height:1.35;border-top:1px solid rgba(255,255,255,.35);padding-top:.55rem}
 .of .then b{font-size:1.125rem}
@@ -86,6 +87,9 @@ html[lang="zh-Hans"] h1{letter-spacing:0;line-height:1.12}
   h1{font-size:1.875rem;font-stretch:108%;overflow-wrap:break-word}
   .valid .cd{flex-wrap:wrap}
 }
+@media (max-width:40em){
+  .offers{grid-template-columns:1fr}
+}
 @media (max-width:30em){
   h1{font-size:1.625rem}
   .offers{grid-template-columns:1fr}
@@ -103,6 +107,7 @@ html[lang="zh-Hans"] h1{letter-spacing:0;line-height:1.12}
     <div><div class="eb" id="t-eb"></div><h1 id="t-h"></h1></div>
     <ul class="ticks" id="t-ticks"></ul>
     <div class="offers">
+      <div class="of prem"><div class="pl"><b>Premium</b><span id="t-prem"></span></div><div class="free"><s>RM500</s><strong>RM0</strong><em id="t-m0"></em></div><div class="then" id="t-then0"></div></div>
       <div class="of prime"><div class="pl"><b>Prime</b><span id="t-prime"></span></div><div class="free"><s>RM500</s><strong>RM0</strong><em id="t-m1"></em></div><div class="then" id="t-then1"></div></div>
       <div class="of pro"><div class="pl"><b>Pro</b><span id="t-pro"></span></div><div class="free"><s>RM500</s><strong>RM0</strong><em id="t-m2"></em></div><div class="then" id="t-then2"></div></div>
     </div>
@@ -119,25 +124,25 @@ html[lang="zh-Hans"] h1{letter-spacing:0;line-height:1.12}
 </main>
 <script>
 var T={
- bm:{for_:"Hadiah untuk pelanggan DMS",eb:"Hadiah untuk pakej Prime & Pro",h:"Iklan bawa pelanggan. <em>BotKu balas mereka 24 jam.</em>",
+ bm:{for_:"Hadiah untuk pelanggan DMS",eb:"Hadiah untuk pakej Premium, Prime & Pro",h:"Iklan bawa pelanggan. <em>BotKu balas mereka 24 jam.</em>",
   ticks:["Jawab soalan harga, produk dan lokasi serta-merta, ikut maklumat bisnes anda","Aktif waktu malam, hujung minggu dan cuti, jadi tiada pelanggan dari iklan yang terlepas","Bila pelanggan sedia beli, BotKu serahkan kepada anda"],
-  prime:"RM450 sebulan",pro:"RM900 sebulan",m1:"bulan pertama",m2:"2 bulan pertama",then1:"Kemudian <b>RM300</b> sebulan, jimat RM200 setiap bulan",then2:"Kemudian <b>RM200</b> sebulan, jimat RM300 setiap bulan",
+  prem:"RM200 sebulan",m0:"bulan pertama",then0:"Kemudian <b>RM400</b> sebulan, jimat RM100 setiap bulan",prime:"RM450 sebulan",pro:"RM900 sebulan",m1:"bulan pertama",m2:"2 bulan pertama",then1:"Kemudian <b>RM300</b> sebulan, jimat RM200 setiap bulan",then2:"Kemudian <b>RM200</b> sebulan, jimat RM300 setiap bulan",
   v48:"48 jam",v48t:"Hadiah sah selama 48 jam selepas pembentangan hari ini.",ends:"Hadiah tamat dalam",dd:"hari",hh:"jam",mm:"minit",ended:"Tempoh hadiah ini telah tamat. Hubungi perunding anda.",
-  fine:"Harga biasa BotKu RM500 sebulan. Hadiah untuk pendaftaran DMS Prime atau Pro. BotKu disediakan oleh perunding anda (BotKu.ai), bukan oleh TM, dan bukan sebahagian kontrak TM.",
+  fine:"Harga biasa BotKu RM500 sebulan. Hadiah untuk pendaftaran DMS Premium, Prime atau Pro. BotKu disediakan oleh perunding anda (BotKu.ai), bukan oleh TM, dan bukan sebahagian kontrak TM.",
   biz:"Glow Studio",auto:"dibalas oleh BotKu",cap:"Contoh perbualan. Jawapan BotKu ikut maklumat bisnes anda sendiri.",day:"Hari ini",
   chat:[["in","Hi, ada slot facial Sabtu ni?","11:48 PM"],["out","Hai! Sabtu ada slot 11 pagi dan 3 petang. Facial 60 minit RM120. Nak saya simpan satu?","11:48 PM"],["in","3 petang ok","11:49 PM"],["out","Siap! Boleh berikan nama penuh dan nombor telefon untuk tempahan?","11:49 PM"],["note","Tempahan baru dihantar kepada pemilik kedai",""]]},
- en:{for_:"A gift for DMS customers",eb:"A gift with Prime & Pro",h:"Ads bring customers. <em>BotKu replies to them 24/7.</em>",
+ en:{for_:"A gift for DMS customers",eb:"A gift with Premium, Prime & Pro",h:"Ads bring customers. <em>BotKu replies to them 24/7.</em>",
   ticks:["Answers questions on price, products and location instantly, using your business details","Works nights, weekends and holidays, so no customer from your ads is missed","When a customer is ready to buy, BotKu hands them to you"],
-  prime:"RM450 a month",pro:"RM900 a month",m1:"first month",m2:"first 2 months",then1:"Then <b>RM300</b> a month, saving RM200 every month",then2:"Then <b>RM200</b> a month, saving RM300 every month",
+  prem:"RM200 a month",m0:"first month",then0:"Then <b>RM400</b> a month, saving RM100 every month",prime:"RM450 a month",pro:"RM900 a month",m1:"first month",m2:"first 2 months",then1:"Then <b>RM300</b> a month, saving RM200 every month",then2:"Then <b>RM200</b> a month, saving RM300 every month",
   v48:"48 hours",v48t:"This gift is valid for 48 hours after today's presentation.",ends:"Gift ends in",dd:"days",hh:"hrs",mm:"mins",ended:"This gift has ended. Please contact your consultant.",
-  fine:"BotKu's usual price is RM500 a month. The gift applies to DMS Prime or Pro sign-ups. BotKu is provided by your consultant (BotKu.ai), not by TM, and is not part of the TM contract.",
+  fine:"BotKu's usual price is RM500 a month. The gift applies to DMS Premium, Prime or Pro sign-ups. BotKu is provided by your consultant (BotKu.ai), not by TM, and is not part of the TM contract.",
   biz:"Glow Studio",auto:"replied by BotKu",cap:"Example chat. BotKu answers with your own business details.",day:"Today",
   chat:[["in","Hi, any facial slots this Saturday?","11:48 PM"],["out","Hi! Saturday has 11am and 3pm. A 60-minute facial is RM120. Shall I hold one for you?","11:48 PM"],["in","3pm is fine","11:49 PM"],["out","Done! May I have your full name and phone number for the booking?","11:49 PM"],["note","New booking sent to the shop owner",""]]},
- zh:{for_:"DMS 顾客专属礼物",eb:"Prime 和 Pro 配套赠送",h:"广告带来顾客，<em>BotKu 24 小时回复他们。</em>",
+ zh:{for_:"DMS 顾客专属礼物",eb:"Premium、Prime 和 Pro 配套赠送",h:"广告带来顾客，<em>BotKu 24 小时回复他们。</em>",
   ticks:["根据您的生意资料，即时回答价格、产品和地址问题","晚上、周末和假期照常回复，不错过任何广告带来的顾客","顾客准备购买时，BotKu 会转交给您"],
-  prime:"每月 RM450",pro:"每月 RM900",m1:"首月",m2:"首 2 个月",then1:"之后每月 <b>RM300</b>，每月省 RM200",then2:"之后每月 <b>RM200</b>，每月省 RM300",
+  prem:"每月 RM200",m0:"首月",then0:"之后每月 <b>RM400</b>，每月省 RM100",prime:"每月 RM450",pro:"每月 RM900",m1:"首月",m2:"首 2 个月",then1:"之后每月 <b>RM300</b>，每月省 RM200",then2:"之后每月 <b>RM200</b>，每月省 RM300",
   v48:"48 小时",v48t:"礼物在今天讲解后 48 小时内有效。",ends:"礼物剩余",dd:"天",hh:"小时",mm:"分钟",ended:"此礼物已结束，请联系您的顾问。",
-  fine:"BotKu 原价每月 RM500。礼物适用于注册 DMS Prime 或 Pro。BotKu 由您的顾问（BotKu.ai）提供，并非 TM 提供，也不属于 TM 合约。",
+  fine:"BotKu 原价每月 RM500。礼物适用于注册 DMS Premium、Prime 或 Pro。BotKu 由您的顾问（BotKu.ai）提供，并非 TM 提供，也不属于 TM 合约。",
   biz:"Glow Studio",auto:"由 BotKu 回复",cap:"对话示例。BotKu 会根据您自己的生意资料回答。",day:"今天",
   chat:[["in","你好，这个星期六有脸部护理的时段吗？","11:48 PM"],["out","你好！星期六有早上 11 点和下午 3 点。60 分钟脸部护理 RM120。要帮您保留一个吗？","11:48 PM"],["in","下午 3 点可以","11:49 PM"],["out","好的！请提供您的全名和电话号码以便预约。","11:49 PM"],["note","新预约已发送给店主",""]]}
 };
@@ -152,7 +157,7 @@ function render(){var t=T[lang];
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===lang));});
   $("t-for").textContent=t.for_; $("t-eb").textContent=t.eb; $("t-h").innerHTML=t.h;
   var u=$("t-ticks"); u.textContent=""; t.ticks.forEach(function(x){u.appendChild(el("li",x));});
-  $("t-prime").textContent=t.prime; $("t-pro").textContent=t.pro; $("t-m1").textContent=t.m1; $("t-m2").textContent=t.m2;
+  $("t-prem").textContent=t.prem; $("t-m0").textContent=t.m0; $("t-then0").innerHTML=t.then0; $("t-prime").textContent=t.prime; $("t-pro").textContent=t.pro; $("t-m1").textContent=t.m1; $("t-m2").textContent=t.m2;
   $("t-then1").innerHTML=t.then1; $("t-then2").innerHTML=t.then2; $("t-fine").textContent=t.fine;
   $("t-biz").textContent=t.biz; $("t-auto").textContent=t.auto; $("t-cap").textContent=t.cap;
   var c=$("chat"); c.textContent=""; c.appendChild(el("span",t.day,"day"));
